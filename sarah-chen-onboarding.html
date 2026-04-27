@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome, Sarah Chen — Design Systems</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1714;
+    --ink-soft: #3d3830;
+    --ink-muted: #8a8078;
+    --cream: #f7f4ef;
+    --warm-white: #faf8f5;
+    --accent: #c8501a;
+    --accent-light: #f0e8e0;
+    --rule: #e2dbd2;
+    --highlight: #f5ede2;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    background: var(--ink);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+    padding: 60px;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 20%, #3a2e22 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, #2a1f18 0%, transparent 50%);
+  }
+
+  .cover-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(247,244,239,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(247,244,239,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .cover-inner { position: relative; z-index: 1; }
+
+  .cover-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 80px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .cover-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(200,80,26,0.3);
+    max-width: 200px;
+  }
+
+  .cover-main { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 40px; }
+
+  .cover-greeting {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+
+  .cover-greeting em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .cover-meta {
+    text-align: right;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+    line-height: 2;
+  }
+
+  .cover-sub {
+    margin-top: 40px;
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(247,244,239,0.55);
+    max-width: 480px;
+    line-height: 1.7;
+    border-left: 1px solid rgba(200,80,26,0.4);
+    padding-left: 20px;
+  }
+
+  .cover-footer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid rgba(247,244,239,0.1);
+    padding-top: 24px;
+    margin-top: 60px;
+  }
+
+  .cover-toc-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 12px;
+  }
+
+  .cover-toc {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .cover-toc a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: rgba(247,244,239,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .cover-toc a:hover { color: var(--accent); }
+
+  .cover-page-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: rgba(247,244,239,0.07);
+    line-height: 1;
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 60px;
+  }
+
+  @media (max-width: 700px) {
+    .cover { padding: 40px 30px; }
+    .page { padding: 60px 24px; }
+    .cover-main { grid-template-columns: 1fr; }
+    .cover-meta { text-align: left; }
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--rule);
+    letter-spacing: -0.03em;
+  }
+
+  .section-title-block { border-left: 2px solid var(--accent); padding-left: 20px; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  hr.section-rule {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 72px 0;
+  }
+
+  /* ── WELCOME ── */
+  .welcome-lede {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    border-left: 3px solid var(--accent);
+    padding-left: 24px;
+    margin-bottom: 36px;
+  }
+
+  .welcome-body { font-size: 0.95rem; color: var(--ink-soft); line-height: 1.8; }
+  .welcome-body p + p { margin-top: 16px; }
+
+  .week-promise {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 36px;
+  }
+
+  .promise-item {
+    background: var(--warm-white);
+    padding: 24px;
+  }
+
+  .promise-day {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .promise-theme {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .promise-desc {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  /* ── SCHEDULE ── */
+  .schedule-day { margin-bottom: 40px; }
+
+  .day-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .day-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+  }
+
+  .day-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+  }
+
+  .day-theme-badge {
+    margin-left: auto;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  .schedule-entries { display: flex; flex-direction: column; gap: 2px; }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
+    align-items: start;
+    gap: 16px;
+    padding: 12px 16px;
+    border-radius: 3px;
+    transition: background 0.15s;
+  }
+  .entry:hover { background: var(--highlight); }
+
+  .entry-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    padding-top: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  .entry-title {
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .entry-note {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .entry-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .tag-social { background: #e8f4ec; color: #2d7a45; }
+  .tag-admin { background: #e8eef8; color: #2a4a8a; }
+  .tag-design { background: var(--accent-light); color: var(--accent); }
+  .tag-meeting { background: #f0eaf8; color: #6a3d9a; }
+  .tag-async { background: var(--cream); color: var(--ink-muted); }
+
+  .entry.featured { background: var(--highlight); border-left: 2px solid var(--accent); }
+
+  /* ── PEOPLE ── */
+  .people-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .person-card {
+    background: var(--warm-white);
+    padding: 24px;
+  }
+
+  .person-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .person-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .person-handle {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+
+  .person-bio { font-size: 0.78rem; color: var(--ink-muted); line-height: 1.55; }
+
+  .person-card.manager { background: var(--highlight); }
+
+  /* ── LOGISTICS ── */
+  .logistics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  @media (max-width: 600px) { .logistics-grid { grid-template-columns: 1fr; } }
+
+  .logistics-block { }
+
+  .logistics-heading {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .logistics-list { list-style: none; }
+
+  .logistics-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.85rem;
+  }
+
+  .logistics-list li:last-child { border-bottom: none; }
+
+  .logistics-key {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--ink-muted);
+    min-width: 90px;
+    letter-spacing: 0.04em;
+  }
+
+  .logistics-val { color: var(--ink-soft); }
+
+  /* ── TOOLS ── */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .tool-card {
+    background: var(--warm-white);
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .tool-icon {
+    font-size: 1.4rem;
+    margin-bottom: 4px;
+  }
+
+  .tool-name {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .tool-desc { font-size: 0.75rem; color: var(--ink-muted); line-height: 1.4; }
+
+  .tool-status {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .status-ready { color: #2d7a45; }
+  .status-day1 { color: var(--accent); }
+  .status-week1 { color: #6a3d9a; }
+
+  /* ── FAQ ── */
+  .faq-list { display: flex; flex-direction: column; }
+
+  .faq-item {
+    border-bottom: 1px solid var(--rule);
+    padding: 24px 0;
+  }
+
+  .faq-item:first-child { border-top: 1px solid var(--rule); }
+
+  .faq-q {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: var(--ink);
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+  }
+
+  .faq-q::before {
+    content: 'Q';
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    padding: 3px 6px;
+    background: var(--accent-light);
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .faq-a { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.7; padding-left: 32px; }
+
+  /* ── FOOTER ── */
+  .guide-footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 48px 60px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .footer-msg {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(247,244,239,0.7);
+  }
+
+  .footer-contact {
+    text-align: right;
+  }
+
+  .footer-contact-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .footer-contact-name {
+    font-size: 0.9rem;
+    font-weight: 400;
+  }
+
+  .footer-contact-detail {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: rgba(247,244,239,0.4);
+    margin-top: 4px;
+  }
+
+  /* ── UTILITY ── */
+  .highlight-box {
+    background: var(--highlight);
+    border-left: 3px solid var(--accent);
+    padding: 20px 24px;
+    border-radius: 0 4px 4px 0;
+    margin: 24px 0;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  .channels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .channel-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+  }
+
+  .channel-hash {
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .channel-name { font-size: 0.82rem; font-weight: 400; }
+  .channel-desc { font-size: 0.72rem; color: var(--ink-muted); }
+
+  strong { font-weight: 500; color: var(--ink); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-grid-lines"></div>
+  <div class="cover-inner">
+    <div class="cover-eyebrow">Design Systems · Onboarding Guide · Nov 2024</div>
+    <div class="cover-main">
+      <div>
+        <div class="cover-greeting">
+          Welcome,<br><em>Sarah.</em>
+        </div>
+        <p class="cover-sub">
+          You're joining a team that believes design systems are organizational infrastructure, not a style library. This guide has everything you need to feel oriented, connected, and productive from day one.
+        </p>
+      </div>
+      <div class="cover-meta">
+        ROLE<br><strong style="color:var(--cream)">Senior Product Designer</strong><br><br>
+        TEAM<br><strong style="color:var(--cream)">Design Systems</strong><br><br>
+        MANAGER<br><strong style="color:var(--cream)">Michael Torres</strong><br><br>
+        START DATE<br><strong style="color:var(--cream)">Monday, Nov 4</strong>
+      </div>
+    </div>
+  </div>
+  <div class="cover-footer">
+    <div>
+      <div class="cover-toc-label">Contents</div>
+      <div class="cover-toc">
+        <a href="#welcome">Welcome</a>
+        <a href="#schedule">Your Week</a>
+        <a href="#people">Team</a>
+        <a href="#logistics">Logistics</a>
+        <a href="#tools">Tools & Access</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+    <div class="cover-page-num">01</div>
+  </div>
+</div>
+
+<!-- WELCOME -->
+<div class="page" id="welcome">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-title-block">
+      <div class="section-label">Introduction</div>
+      <div class="section-title">Welcome to the team</div>
+    </div>
+  </div>
+
+  <p class="welcome-lede">
+    "We don't build design systems to enforce consistency — we build them to amplify the speed and quality of every team that ships product."
+  </p>
+
+  <div class="welcome-body">
+    <p>We're genuinely excited you're here. You'll be joining a team of four designers and two engineers who collaborate closely with product and engineering partners across the org. Design Systems sits within the broader Design org, reporting to the CPO — which means we have real leverage and real accountability.</p>
+    <p>Your first week is intentionally <strong>low-output, high-input</strong>. You're not expected to ship anything, lead anything, or have opinions about everything yet. What you <em>are</em> expected to do: absorb, ask questions, and help us understand what you see with fresh eyes. Some of the most valuable feedback we've ever gotten has come from week-one observations.</p>
+    <p>Michael will check in with you every morning this week — not to evaluate you, but to make sure you have what you need. If anything feels off or unclear, please tell him. We'd rather over-communicate this week than leave you guessing.</p>
+  </div>
+
+  <div class="week-promise">
+    <div class="promise-item">
+      <div class="promise-day">Monday</div>
+      <div class="promise-theme">Orientation</div>
+      <div class="promise-desc">Setup, faces, and first impressions</div>
+    </div>
+    <div class="promise-item">
+      <div class="promise-day">Tuesday</div>
+      <div class="promise-theme">Context</div>
+      <div class="promise-desc">Deep dives into the system and what we're solving</div>
+    </div>
+    <div class="promise-item">
+      <div class="promise-day">Wednesday</div>
+      <div class="promise-theme">Craft</div>
+      <div class="promise-desc">Tooling, workflow, and how we work together</div>
+    </div>
+    <div class="promise-item">
+      <div class="promise-day">Thursday</div>
+      <div class="promise-theme">Connection</div>
+      <div class="promise-desc">Cross-functional partners and broader org</div>
+    </div>
+    <div class="promise-item">
+      <div class="promise-day">Friday</div>
+      <div class="promise-theme">Reflection</div>
+      <div class="promise-desc">Retrospective and 30-day planning</div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-rule" style="margin: 0 60px;">
+
+<!-- SCHEDULE -->
+<div class="page" id="schedule">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title-block">
+      <div class="section-label">Nov 4–8</div>
+      <div class="section-title">Your first week, hour by hour</div>
+    </div>
+  </div>
+
+  <!-- Monday -->
+  <div class="schedule-day">
+    <div class="day-header">
+      <div class="day-name">Monday</div>
+      <div class="day-date">November 4</div>
+      <div class="day-theme-badge">Orientation</div>
+    </div>
+    <div class="schedule-entries">
+      <div class="entry featured">
+        <div class="entry-time">9:00 AM</div>
+        <div>
+          <div class="entry-title">Arrive & building access with Michael Torres</div>
+          <div class="entry-note">Main entrance, ask for Michael at reception — he'll be waiting</div>
+        </div>
+        <span class="entry-tag tag-social">Welcome</span>
+      </div>
+      <div class="entry">
+        <div class="entry-time">9:30 AM</div>
+        <div>
+          <div class="entry-title">IT Setup — laptop, accounts, badge</div>
+          <div class="entry-note">IT Suite, Floor 2 · Expect ~90 min · Bring your offer letter for ID verification</div>
+        </div>
+        <span class="entry-tag tag-admin">Admin</span>
+      </div>
+      <div class="entry">
+        <div class="entry-time">11:00 AM</div>
+        <div>
+          <div class="entry-title">Team Welcome Lunch</div>
+          <div class="entry-note">The full Design Systems team + a few friends from adjacent teams · Thyme & Co on Oak St (reservation under Torres)</div>
+        </div>
+        <span class="entry-tag tag-social">Social</span>
+      </div>
+      <div class="entry">
+        <div class="entry-time">1:30 PM</div>
+        <div>
+          <div class="entry-title">HR Orientation — benefits, policies, payroll</div>
+          <div class="entry-note">People Ops conference room, Floor 3 · With the rest of this week's new hires</div>
+        </div>
+        <span class="entry-tag tag-admin">Admin</span>
+      </div>
+      <div class="entry">
+        <div class="entry-time">3:00 PM</div>
+        <div>
+          <div class="entry-title">1:1 with Michael Torres</div>
+          <div class="entry-note">Calibrate expectations, answer first-day questions, get a feel for each other</div>
+        </div>
+        <span class="entry-tag tag-meeting">Meeting</span>
+      </div>
+      <div class="entry">
+        <div class="entry-time">4:30 PM</div>
+        <div>
+          <div class="entry-title">Explore, set up your space, head out</div>
+          <div class="entry-note">Seriously — day one is tiring. Don't feel pressure to stay late.</div>
+        </div>
+        <span class="entry-tag tag-async">Free</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tuesday -->
+  <div class="schedule-day">
+    <div class="day-header">
+      <div class="day-name">Tuesday</div>
+      <div class="day-date">November 5</div>
+      <div class="day-theme-badge">Context</div>
+    </div>
+    <div class="schedule-entries">
+      <div class="entry">
+        <div class="entry-time">9:00 AM</div>
+        <div>
+          <div class="entry-title">Morning check-in with Michael</div>
+          <div class="entry-note">Daily ritual this week — 15 min, always at 9</div>
+        </div>
+        <span class="entry-tag tag-meeting">Daily</span>
+      </div>
+      <div class="entry">
+        <div class="entry-time">9:30 AM</div>
+        <div>
+          <div class="entry-title">Design Systems deep dive — where we are, where we're going</div>
+          <div class="entry-note">With Priya Nair (Lead Designer) · Figma walkthrough of the current system state</div>
+        </div>
+        <span class="entry-tag tag-design">Design</span>
+      </div>
+      <div class="entry">
+        <div class="entry-time">11:00 AM</div>
+        <div>
+          <div class="entry-title">Roadmap review — H2 priorities and OKRs</div>
+          <div class="entry-note">With Michael · Context on what the team is committed to this quarter</div>
+        </div>
+        <span class="entry-tag tag-meeting">Strategy</span>
+      </div>
+      <div class="entry">
+        <div class="entry-time">1:00 PM</div>
+        <div>
+          <div class="entry-title">Async: Component audit self-study</div>
+          <div class="entry-note">Notion doc linked in #design-systems — read at your own pace, take notes</div>
+        </div>
+        <span class="entry-tag tag-async">Async</span>
+      </div>
+      <div class="entry">
+        <div class="entry-time">3:00 PM</div>
+        <div>
+          <div class="entry-title">Meet Kenji Watanabe — Engineering lead</div>
+          <div class="entry-note">Your closest technical partner · Coffee in the design library</div>
+        </div>
+        <span class="entry-tag tag-social">Intro</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wednesday -->
+  <div class="schedule-day">
+    <div class="day-header">
+      <div class="day-name">Wednesday</div>
+      <div class="day-date">November 6</div>
+      <div class="day-theme-badge">Craft</div>
+    </div>
+    <div class="schedule-entries">
+      <div class="entry">
+        <div class="entry-time">9:00 AM</div>
+        <div>
+          <div class="entry-title">Morning check-in with Michael</div>
+        </div>
+        <span class="entry-tag tag-meeting">Daily</span>
+      </div>
+      <div class="entry featured">
+        <div class="entry-time">9:30 AM</div>
+        <div>
+          <div class="entry-title">Design Systems weekly standup — observe only</div>
+          <div class="entry-note">Weekly ritual every Wednesday · You'll be a full participant from next week</div>
+        </div>
+        <span class="entry-tag tag-design">Team</span>
+      </div>
+      <div class="entry">
+        <div class="entry-time">10:30 AM</div>
+        <div>
+          <div class="entry-title">Tooling walkthrough with Priya — Figma, tokens, storybook</div>
+          <div class="entry-note">How we actually work day-to-day; ask as many questions as you want</div>
+        </div>
+        <span class="entry-tag tag-design">Design</span>
+      </div>
+      <div class="entry">
+        <div class="entry-time">1:00 PM</div>
+        <div>
+          <div class="entry-title">Explore past critiques & decision logs</div>
+          <div class="entry-note">Notion archive — decisions we've made and why; the real org chart for how we think</div>
+        </div>
+        <span class="entry-tag tag-async">Async</span>
+      </div>
+      <div class="entry">
+        <div class="entry-time">3:30 PM</div>
+        <div>
+          <div class="entry-title">Informal Design team coffee walk</div>
+          <div class="entry-note">A casual tradition — no agenda, just people</div>
+        </div>
+        <span class="entry-tag tag-social">Social</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thursday -->
+  <div class="schedule-day">
+    <div class="day-header">
+      <div class="day-name">Thursday</div>
+      <div class="day-date">November 7</div>
+      <div class="day-theme-badge">Connection</div>
+    </div>
+    <div class="schedule-entries">
+      <div class="entry">
+        <div class="entry-time">9:00 AM</div>
+        <div>
+          <div class="entry-title">Morning check-in with Michael</div>
+        </div>
+        <span class="entry-tag tag-meeting">Daily</span>
+      </div>
+      <div class="entry">
+        <div class="entry-time">10:00 AM</div>
+        <div>
+          <div class="entry-title">Meet Daniela Reyes — Product Management</div>
+          <div class="entry-note">Key partner for understanding consumer-facing component needs</div>
+        </div>
+        <span class="entry-tag tag-social">Intro</span>
+      </div>
+      <div class="entry">
+        <div class="entry-time">11:30 AM</div>
+        <div>
+          <div class="entry-title">Meet Tomas Varga — Accessibility lead</div>
+          <div class="entry-note">Critical partner; accessibility is non-negotiable in everything we ship</div>
+        </div>
+        <span class="entry-tag tag-social">Intro</span>
+      </div>
+      <div class="entry">
+        <div class="entry-time">1:00 PM</div>
+        <div>
+          <div class="entry-title">Async: Watch recorded design review from Oct 22</div>
+          <div class="entry-note">Drive folder → Design Reviews → Oct 2024 · Shows how we give critique</div>
+        </div>
+        <span class="entry-tag tag-async">Async</span>
+      </div>
+      <div class="entry">
+        <div class="entry-time">3:00 PM</div>
+        <div>
+          <div class="entry-title">All-hands Design org (monthly)</div>
+          <div class="entry-note">Happens to fall this week — great way to get broader context quickly</div>
+        </div>
+        <span class="entry-tag tag-meeting">All-Hands</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Friday -->
+  <div class="schedule-day">
+    <div class="day-header">
+      <div class="day-name">Friday</div>
+      <div class="day-date">November 8</div>
+      <div class="day-theme-badge">Reflection</div>
+    </div>
+    <div class="schedule-entries">
+      <div class="entry">
+        <div class="entry-time">9:00 AM</div>
+        <div>
+          <div class="entry-title">Morning check-in with Michael</div>
+        </div>
+        <span class="entry-tag tag-meeting">Daily</span>
+      </div>
+      <div class="entry">
+        <div class="entry-time">10:00 AM</div>
+        <div>
+          <div class="entry-title">Write your week-one observations doc</div>
+          <div class="entry-note">30 min, no structure needed — what surprised you, what felt unclear, what excited you</div>
+        </div>
+        <span class="entry-tag tag-async">Reflection</span>
+      </div>
+      <div class="entry featured">
+        <div class="entry-time">11:00 AM</div>
+        <div>
+          <div class="entry-title">30/60/90 planning with Michael</div>
+          <div class="entry-note">Draft your first 30-day goals together · This shapes your ramp</div>
+        </div>
+        <span class="entry-tag tag-meeting">Planning</span>
+      </div>
+      <div class="entry">
+        <div class="entry-time">1:00 PM</div>
+        <div>
+          <div class="entry-title">Free afternoon — explore, decompress, or leave early</div>
+          <div class="entry-note">Fridays are generally quieter; no expectation to be online past 3pm</div>
+        </div>
+        <span class="entry-tag tag-async">Free</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Slack channels to join first:</strong> Request access to <strong>#design-systems</strong> (your home base), <strong>#design-all</strong>, <strong>#design-critique</strong>, and <strong>#eng-design-collab</strong> on day one. Lurk before posting — context accrues fast in these channels.
+  </div>
+</div>
+
+<hr class="section-rule" style="margin: 0 60px;">
+
+<!-- PEOPLE -->
+<div class="page" id="people">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title-block">
+      <div class="section-label">Your Team</div>
+      <div class="section-title">People to know in week one</div>
+    </div>
+  </div>
+
+  <div class="people-grid">
+    <div class="person-card manager">
+      <div class="person-role">Your Manager</div>
+      <div class="person-name">Michael Torres</div>
+      <div class="person-handle">@mtorres · Slack DM preferred</div>
+      <div class="person-bio">Head of Design Systems for 3 years. Former front-end eng, which explains why he cares so much about implementation fidelity. Weekly 1:1s on Tuesdays at 2pm. Direct and very receptive to candid feedback.</div>
+    </div>
+
+    <div class="person-card">
+      <div class="person-role">Lead Product Designer</div>
+      <div class="person-name">Priya Nair</div>
+      <div class="person-handle">@pnair</div>
+      <div class="person-bio">Day-to-day system steward and your closest design collaborator. Token system expert. Runs our weekly critique. If you're blocked on anything system-related, she's the first call.</div>
+    </div>
+
+    <div class="person-card">
+      <div class="person-role">Design Systems Engineer</div>
+      <div class="person-name">Kenji Watanabe</div>
+      <div class="person-handle">@kwatanabe</div>
+      <div class="person-bio">Leads component engineering, React + Storybook. Co-owns the contribution model with design. Wants designers to understand implementation — he'll happily pair with you.</div>
+    </div>
+
+    <div class="person-card">
+      <div class="person-role">Product Designer</div>
+      <div class="person-name">Amara Osei</div>
+      <div class="person-handle">@aosei</div>
+      <div class="person-bio">Joined 8 months ago; great person to compare first-week notes with. Specializes in motion and interaction patterns. Also the team's unofficial lunch coordinator.</div>
+    </div>
+
+    <div class="person-card">
+      <div class="person-role">Accessibility Lead</div>
+      <div class="person-name">Tomas Varga</div>
+      <div class="person-handle">@tvarga</div>
+      <div class="person-bio">Shared resource across Product and Design Systems. Every component ships with his sign-off. Deeply knowledgeable — his Notion space is a goldmine, read it early.</div>
+    </div>
+
+    <div class="person-card">
+      <div class="person-role">PM, Consumer Product</div>
+      <div class="person-name">Daniela Reyes</div>
+      <div class="person-handle">@dreyes</div>
+      <div class="person-bio">Main consumer-side stakeholder who'll surface the most component requests. Very collaborative. Meets with Design Systems bi-weekly to align on component priority.</div>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top: 32px;">
+    <strong>Slack communities worth joining:</strong> Beyond your team channels, look for <strong>#design-systems-community</strong> (org-wide discussion), <strong>#design-frontend</strong> (design–eng handoff conversations), and <strong>#a11y</strong> (accessibility practice). Don't feel pressure to contribute immediately — reading is valuable.
+  </div>
+</div>
+
+<hr class="section-rule" style="margin: 0 60px;">
+
+<!-- LOGISTICS -->
+<div class="page" id="logistics">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-title-block">
+      <div class="section-label">Office & Operations</div>
+      <div class="section-title">The practical stuff</div>
+    </div>
+  </div>
+
+  <div class="logistics-grid">
+    <div class="logistics-block">
+      <div class="logistics-heading">Office</div>
+      <ul class="logistics-list">
+        <li><span class="logistics-key">Address</span><span class="logistics-val">410 Market St, Floor 8</span></li>
+        <li><span class="logistics-key">Hours</span><span class="logistics-val">Access 7am–10pm, M–F</span></li>
+        <li><span class="logistics-key">Your desk</span><span class="logistics-val">8-C · Design Systems pod</span></li>
+        <li><span class="logistics-key">Badge</span><span class="logistics-val">IT issues day 1, reception backup</span></li>
+        <li><span class="logistics-key">Parking</span><span class="logistics-val">Lot B, validated · Ask Michael</span></li>
+        <li><span class="logistics-key">Transit</span><span class="logistics-val">Pre-tax commuter benefit in Workday</span></li>
+      </ul>
+    </div>
+
+    <div class="logistics-block">
+      <div class="logistics-heading">Facilities</div>
+      <ul class="logistics-list">
+        <li><span class="logistics-key">Kitchen</span><span class="logistics-val">Floor 8, east corridor · Stocked</span></li>
+        <li><span class="logistics-key">Quiet rooms</span><span class="logistics-val">Bookable via Google Cal, prefix "Q-"</span></li>
+        <li><span class="logistics-key">Design library</span><span class="logistics-val">Floor 8, ask Priya for the tour</span></li>
+        <li><span class="logistics-key">Printers</span><span class="logistics-key">Floor 7 only · Driver in IT Confluence</span></li>
+        <li><span class="logistics-key">Gym</span><span class="logistics-val">Floor B1 · Activated with badge in week 2</span></li>
+        <li><span class="logistics-key">IT helpdesk</span><span class="logistics-val">#it-help or Floor 2, walk-in</span></li>
+      </ul>
+    </div>
+
+    <div class="logistics-block">
+      <div class="logistics-heading">Hybrid Policy</div>
+      <ul class="logistics-list">
+        <li><span class="logistics-key">In-office</span><span class="logistics-val">Tue + Thu, team anchor days</span></li>
+        <li><span class="logistics-key">Remote</span><span class="logistics-val">Mon, Wed, Fri — flexible</span></li>
+        <li><span class="logistics-key">First 2 weeks</span><span class="logistics-val">We ask you to be in-office daily</span></li>
+        <li><span class="logistics-key">Core hours</span><span class="logistics-val">10am–4pm local, all time zones</span></li>
+        <li><span class="logistics-key">Async OOO</span><span class="logistics-val">Post in #design-systems before noon</span></li>
+      </ul>
+    </div>
+
+    <div class="logistics-block">
+      <div class="logistics-heading">Payroll & Benefits</div>
+      <ul class="logistics-list">
+        <li><span class="logistics-key">First paycheck</span><span class="logistics-val">Nov 22 (bi-weekly)</span></li>
+        <li><span class="logistics-key">Benefits portal</span><span class="logistics-val">Workday — enroll within 30 days</span></li>
+        <li><span class="logistics-key">Expense reports</span><span class="logistics-val">Concur · Michael approves &lt; $500</span></li>
+        <li><span class="logistics-key">Equipment</span><span class="logistics-val">$1,500 home office budget · HR doc</span></li>
+        <li><span class="logistics-key">Learning budget</span><span class="logistics-val">$2,000/yr · Resets Jan 1</span></li>
+        <li><span class="logistics-key">PTO</span><span class="logistics-val">Unlimited · Min 15 days encouraged</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<hr class="section-rule" style="margin: 0 60px;">
+
+<!-- TOOLS -->
+<div class="page" id="tools">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-title-block">
+      <div class="section-label">Systems & Access</div>
+      <div class="section-title">Tools you'll receive</div>
+    </div>
+  </div>
+
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-icon">◈</div>
+      <div class="tool-name">Figma (Org plan)</div>
+      <div class="tool-desc">Primary design tool. Team library access set up on day 1. Organization license.</div>
+      <div class="tool-status status-ready">✓ Ready day 1</div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">◉</div>
+      <div class="tool-name">Slack</div>
+      <div class="tool-desc">Primary async comms. IT provisions on day 1 — Michael will add you to key channels.</div>
+      <div class="tool-status status-ready">✓ Ready day 1</div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">◻</div>
+      <div class="tool-name">Notion</div>
+      <div class="tool-desc">Team wiki, project docs, decision logs. Design Systems space is your home base.</div>
+      <div class="tool-status status-ready">✓ Ready day 1</div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">▲</div>
+      <div class="tool-name">Storybook</div>
+      <div class="tool-desc">Component library documentation and testing. Read-only week 1; push access in week 2.</div>
+      <div class="tool-status status-day1">→ View access day 1</div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">◷</div>
+      <div class="tool-name">Linear</div>
+      <div class="tool-desc">Project and task tracking. Kenji will walk you through our sprint structure on Thursday.</div>
+      <div class="tool-status status-day1">→ Access day 2</div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">◈</div>
+      <div class="tool-name">GitHub</div>
+      <div class="tool-desc">Component code repository. Kenji provisions engineering access — mainly for review workflow.</div>
+      <div class="tool-status status-week1">→ Week 1</div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">▣</div>
+      <div class="tool-name">Google Workspace</div>
+      <div class="tool-desc">Email, Docs, Calendar, Drive. Your @company.com email is live before you arrive.</div>
+      <div class="tool-status status-ready">✓ Ready day 1</div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">◎</div>
+      <div class="tool-name">Workday</div>
+      <div class="tool-desc">HR, payroll, benefits enrollment, PTO. Set up direct deposit within your first week.</div>
+      <div class="tool-status status-day1">→ Access day 1</div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">▦</div>
+      <div class="tool-name">Loom</div>
+      <div class="tool-desc">Async video for design walkthroughs. Used heavily in #design-systems for component reviews.</div>
+      <div class="tool-status status-week1">→ Week 1</div>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top: 32px;">
+    <strong>First Figma steps:</strong> Start by exploring the Design Systems master file — pinned in #design-systems. Then check the <em>Onboarding · Start Here</em> page inside it. Priya built it specifically for new team members and it's the fastest way to get oriented to the system's structure and naming conventions.
+  </div>
+
+  <div style="margin-top: 36px;">
+    <div class="logistics-heading">Key Slack Channels</div>
+    <div class="channels-grid">
+      <div class="channel-chip">
+        <span class="channel-hash">#</span>
+        <div>
+          <div class="channel-name">design-systems</div>
+          <div class="channel-desc">Your team's home · Day 1</div>
+        </div>
+      </div>
+      <div class="channel-chip">
+        <span class="channel-hash">#</span>
+        <div>
+          <div class="channel-name">design-all</div>
+          <div class="channel-desc">Broader design org · Day 1</div>
+        </div>
+      </div>
+      <div class="channel-chip">
+        <span class="channel-hash">#</span>
+        <div>
+          <div class="channel-name">design-critique</div>
+          <div class="channel-desc">Async critique threads</div>
+        </div>
+      </div>
+      <div class="channel-chip">
+        <span class="channel-hash">#</span>
+        <div>
+          <div class="channel-name">eng-design-collab</div>
+          <div class="channel-desc">Design–eng handoff channel</div>
+        </div>
+      </div>
+      <div class="channel-chip">
+        <span class="channel-hash">#</span>
+        <div>
+          <div class="channel-name">a11y</div>
+          <div class="channel-desc">Accessibility practice</div>
+        </div>
+      </div>
+      <div class="channel-chip">
+        <span class="channel-hash">#</span>
+        <div>
+          <div class="channel-name">design-systems-community</div>
+          <div class="channel-desc">Org-wide DS discussion</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-rule" style="margin: 0 60px;">
+
+<!-- FAQ -->
+<div class="page" id="faq">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div class="section-title-block">
+      <div class="section-label">Common Questions</div>
+      <div class="section-title">Things people always ask</div>
+    </div>
+  </div>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">When do I start contributing to real work?</div>
+      <div class="faq-a">Realistically, week 3. We plan one small, well-scoped contribution in your second week — less to ship something and more to learn the contribution workflow end-to-end. Your 30-day plan (set Friday of week 1) will map this out with Michael.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">What does "design systems" mean here specifically?</div>
+      <div class="faq-a">We own the component library (Figma + React), the design token system, the contribution model that product designers use to propose components, and documentation in Storybook and Notion. We don't own every design decision — we provide infrastructure for the product teams who do.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">How much engineering context do I need?</div>
+      <div class="faq-a">More than in a typical product design role. You don't need to write production code, but you'll be reviewing component APIs, writing implementation notes, and working in Storybook regularly. Kenji will calibrate expectations during your Thursday intro — he's a patient collaborator.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">How does design critique work on this team?</div>
+      <div class="faq-a">We have a weekly sync critique (Wednesday mornings, which you'll observe this week) and an async format in #design-critique for things that don't need real-time discussion. Critique is candid and direct — we assume positive intent and focus on the work, not the person.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">What's the biggest mistake new designers make here?</div>
+      <div class="faq-a">Jumping to solutions before understanding the system's existing patterns and constraints. Components here have a lot of invisible context — accessibility requirements, token dependencies, cross-platform implications. Ask "what already exists?" before proposing new additions.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Who should I contact if Michael isn't available?</div>
+      <div class="faq-a">For day-to-day unblocking: Priya Nair. For anything sensitive (HR, benefits, payroll): People Ops via <strong>people@company.com</strong>. For IT emergencies: walk to Floor 2 or post in #it-help. Don't feel like you need to wait for Michael for things that can't wait.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Is there anything I should read before Monday?</div>
+      <div class="faq-a">Nothing is required — but if you're the kind of person who likes context, Nathan Curtis's writing on design systems is excellent background. The Spectrum design system docs (Adobe) are also a good benchmark for how thoughtfully-documented systems are structured. Both are public.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">What does success look like at 30 days?</div>
+      <div class="faq-a">You understand the system's architecture and can navigate it fluently. You've shipped one contribution through the full workflow. You have at least one meaningful relationship with someone outside the Design Systems team. You've identified one thing you want to improve and told Michael about it.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="guide-footer">
+  <div class="footer-msg">
+    "The best first weeks are ones where you're<br>too curious to be nervous."
+  </div>
+  <div class="footer-contact">
+    <div class="footer-contact-label">Your manager</div>
+    <div class="footer-contact-name">Michael Torres</div>
+    <div class="footer-contact-detail">@mtorres · mtorres@company.com</div>
+    <div class="footer-contact-detail" style="margin-top:12px; color: rgba(247,244,239,0.2);">Design Systems · Nov 2024</div>
+  </div>
+</div>
+
+</body>
+</html>
